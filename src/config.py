@@ -31,8 +31,9 @@ RAW_DATA_DIR: Path = DATA_DIR / "raw"
 FEATURES_DIR: Path = DATA_DIR / "features"
 PROCESSED_DATA_DIR: Path = DATA_DIR / "processed"
 MODELS_DIR: Path = BASE_DIR / "models"
+SYN_DATA_DIR = BASE_DIR / 'synthetic_data'
 
-for directory in [RAW_DATA_DIR, FEATURES_DIR, PROCESSED_DATA_DIR, MODELS_DIR]:
+for directory in [RAW_DATA_DIR, FEATURES_DIR, PROCESSED_DATA_DIR, MODELS_DIR, SYN_DATA_DIR]:
     directory.mkdir(parents=True, exist_ok=True)
 
 VARIABLE_DEFINITIONS_PATH = DATA_DIR / 'VariableDefinitions.csv'
