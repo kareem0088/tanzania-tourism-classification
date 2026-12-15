@@ -15,3 +15,6 @@ __pycache__/
 # Ignore environment files
 .env
 env/
+
+# Ignore SQL database files
+*.db
