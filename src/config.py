@@ -48,7 +48,7 @@ SUBMISSION_PATH: Path = PROCESSED_DATA_DIR / "submission.csv"
 ID_COL: str = "Tour_ID"
 TARGET_COL: str = "cost_category"
 RANDOM_SEED: int = 42
-N_SPLITS: int = 6
+N_SPLITS: int = 3
 TEST_SIZE: float = 0.2
 
 
@@ -164,6 +164,7 @@ the following code sets up the SQLite database for MLflow tracking.
 '''
 DB_FILE_PATH = BASE_DIR / "mlflow.db"
 MLFLOW_TRACKING_URI = f"sqlite:///{DB_FILE_PATH}"
+
 
 def create_sqlite_database_and_mlflow_link() -> str:
     print(f"- Checking SQLite database at: {DB_FILE_PATH}")

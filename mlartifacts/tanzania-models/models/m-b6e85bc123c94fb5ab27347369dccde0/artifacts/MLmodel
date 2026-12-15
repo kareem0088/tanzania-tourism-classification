@@ -1,0 +1,43 @@
+artifact_path: /home/karim/Documents/portfolio/tanzania-tourism-classification/mlartifacts/tanzania-models/models/m-b6e85bc123c94fb5ab27347369dccde0/artifacts
+flavors:
+  python_function:
+    data: model.ubj
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.xgboost
+    python_version: 3.13.5
+  xgboost:
+    code: null
+    data: model.ubj
+    model_class: xgboost.core.Booster
+    model_format: ubj
+    xgb_version: 3.1.2
+is_signature_from_type_hint: false
+mlflow_version: 3.9.0
+model_id: m-b6e85bc123c94fb5ab27347369dccde0
+model_size_bytes: 19540837
+model_uuid: m-b6e85bc123c94fb5ab27347369dccde0
+prompts: null
+run_id: 906cf2ac67154af4b78ab63fe56e9530
+signature:
+  inputs: '[{"type": "double", "name": "country", "required": true}, {"type": "double",
+    "name": "age_group", "required": true}, {"type": "double", "name": "travel_with",
+    "required": true}, {"type": "double", "name": "total_female", "required": true},
+    {"type": "double", "name": "total_male", "required": true}, {"type": "double",
+    "name": "purpose", "required": true}, {"type": "double", "name": "main_activity",
+    "required": true}, {"type": "double", "name": "info_source", "required": true},
+    {"type": "double", "name": "tour_arrangement", "required": true}, {"type": "double",
+    "name": "package_transport_int", "required": true}, {"type": "double", "name":
+    "package_accomodation", "required": true}, {"type": "double", "name": "package_food",
+    "required": true}, {"type": "double", "name": "package_transport_tz", "required":
+    true}, {"type": "double", "name": "package_sightseeing", "required": true}, {"type":
+    "double", "name": "package_guided_tour", "required": true}, {"type": "double",
+    "name": "package_insurance", "required": true}, {"type": "long", "name": "night_mainland",
+    "required": true}, {"type": "long", "name": "night_zanzibar", "required": true},
+    {"type": "double", "name": "first_trip_tz", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float32", "shape": [-1,
+    6]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-11 02:50:21.061796'

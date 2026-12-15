@@ -176,7 +176,12 @@ class Data_Preprocessor:
             'Widlife Tourism':'Wildlife Tourism'
         })
         return raw_df
-    
+
+    def night_in_citys(self, raw_df: pd.DataFrame) -> pd.DataFrame:
+        df = raw_df.copy()
+        valid_mask = (df["night_zanzibar"] <= 60) & (df["night_mainland"] <= 90)
+        raw_df = df.loc[valid_mask].reset_index(drop=True)
+        return raw_df
     
     def process_pipeline(self, file_path: str) -> pd.DataFrame:
         load_file = self.load_data(file_path)
@@ -187,7 +192,7 @@ class Data_Preprocessor:
         clean_df = self.clean_df(clean_m_spouse)
         clean_missing = self.drop_missing(clean_df)
         clean_df = self.clean_values(clean_missing)
-        process_df = clean_df
+        process_df = self.night_in_citys(clean_df)
         return process_df
 
 if __name__ == '__main__':
