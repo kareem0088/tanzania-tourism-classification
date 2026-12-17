@@ -59,8 +59,7 @@ Then pick **Python (tanzania-tourism)** as the kernel when opening a notebook.
 * Ruff does not enforce annotations yet, because existing functions are not annotated. Reviewers check this for new and changed code.
 
 ```python
-def split_features(df: pd.DataFrame, target_col: str) -> tuple[pd.DataFrame, pd.Series]:
-    ...
+def split_features(df: pd.DataFrame, target_col: str) -> tuple[pd.DataFrame, pd.Series]: ...
 ```
 
 ## 5. Docstrings
