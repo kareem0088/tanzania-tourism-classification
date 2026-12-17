@@ -1,0 +1,31 @@
+# Automated code quality checks that run before every commit.
+# Enable once after cloning:   pre-commit install
+# Run on the whole repository: pre-commit run --all-files
+# Update hook versions:        pre-commit autoupdate
+#
+# Notebooks, data, models and the MLflow store are skipped: notebooks hold saved outputs
+# and some are empty placeholders, and the rest are not source code.
+exclude: ^(notebooks/|data/|models/|mlflow\.db$|.*\.code-profile$)
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: debug-statements
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format

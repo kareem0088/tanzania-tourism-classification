@@ -121,7 +121,9 @@ Notebooks `05`–`08` are placeholders for the open modeling tasks.
 ```text
 tanzania-tourism-classification/
 ├── .gitignore
+├── .pre-commit-config.yaml                # Commit hooks (Ruff, file hygiene)
 ├── README.md
+├── pyproject.toml                         # Ruff configuration
 ├── requirements.txt
 ├── mlflow.db                              # MLflow tracking store (SQLite)
 ├── my profile.code-profile                # VS Code profile
@@ -159,6 +161,9 @@ tanzania-tourism-classification/
 │       ├── builder.py                     # Feature engineering
 │       └── encoding.py                    # Encoders (fit on train only)
 │
+├── docs/
+│   └── development_guidelines.md          # Code style, naming, typing, docstrings, notebooks
+│
 ├── assets/
 │   ├── target_distribution.png            # Target class counts (used in this README)
 │   └── outliers_numeric_features.png      # Outlier box plots (used in this README)
@@ -189,6 +194,16 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db   # http://127.0.0.1:5000
 ```
 
 Then open the notebooks in order, starting from `notebooks/01_statistical_eda.ipynb`.
+
+### Development setup
+
+```bash
+pip install ruff pre-commit
+pre-commit install            # lint and format automatically before each commit
+python -m ipykernel install --user --name tanzania-tourism --display-name "Python (tanzania-tourism)"
+```
+
+Select the **Python (tanzania-tourism)** kernel in Jupyter. Code style, naming, typing, docstring and notebook conventions are in [`docs/development_guidelines.md`](docs/development_guidelines.md).
 
 ---
 

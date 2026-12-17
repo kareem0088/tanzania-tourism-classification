@@ -1,0 +1,56 @@
+# Tool configuration for the Tanzania Tourism Classification project.
+# Project metadata and dependency management are handled separately (P01-04).
+# Conventions behind these settings are described in docs/development_guidelines.md.
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# `src` is the project's own top-level package, imported from the repository root.
+src = ["."]
+# Notebooks are not linted or formatted automatically yet: four of them hold large saved
+# outputs and four are empty placeholders (not valid JSON). See the guidelines for how to
+# check a notebook by hand and how to opt them in later.
+extend-exclude = ["notebooks", "data", "models"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort (import sorting)
+    "N",   # pep8-naming
+    "UP",  # pyupgrade (modern syntax for the target Python version)
+    "B",   # flake8-bugbear (likely bugs)
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific rules
+    "D",   # pydocstyle (docstring format)
+]
+ignore = [
+    # Missing-docstring rules are not enforced yet. New public code is expected to have
+    # docstrings (see the guidelines); enable these once existing modules are documented.
+    "D100", "D101", "D102", "D103", "D104", "D105", "D106", "D107",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.pep8-naming]
+# `X`, `X_train`, `X_test` ... are the standard names for feature matrices.
+extend-ignore-names = ["X", "X_*"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+combine-as-imports = true
+
+[tool.ruff.lint.per-file-ignores]
+# Legacy class name, used by notebooks 02 to 04. Rename it together with those notebooks.
+"src/preprocessing.py" = ["N801"]
+# Adds the project root to sys.path before importing from `src`.
+"src/utils.py" = ["E402"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+docstring-code-format = true

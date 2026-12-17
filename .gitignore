@@ -15,3 +15,6 @@ __pycache__/
 # Ignore environment files
 .env
 env/
+
+# Tool caches
+.ruff_cache/
